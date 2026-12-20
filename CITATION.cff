@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "EvoWorld: Echoes of Extinction"
+message: "If you use this software in research or teaching, please cite it using the metadata below."
+type: software
+version: "4.0.0"
+date-released: "2026-12-19"
+license: MIT
+abstract: >-
+  An artificial life simulation and scientific experimentation platform exploring
+  evolution, emergent behavior, neural adaptation, ecological dynamics, and
+  extinction in deterministic 2D ecosystems.
+authors:
+  - given-names: Amirali
+    family-names: Mirabzadeh Ardekani
+keywords:
+  - artificial-life
+  - neuroevolution
+  - evolutionary-computation
+  - multi-agent-simulation
+  - scientific-computing
+  - computational-biology
+  - reproducible-research

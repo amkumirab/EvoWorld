@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "fixed_dt": 1.0,
+  "world": {
+    "width": 1600.0,
+    "height": 1000.0,
+    "initial_population": 95,
+    "initial_omnivores": 18,
+    "initial_predators": 12,
+    "max_population": 800,
+    "initial_food": 280,
+    "max_food": 540,
+    "food_regeneration_rate": 2.6
+  },
+  "evolution": {
+    "reproduction_mode": "asexual",
+    "mutation_rate": 0.18,
+    "mutation_strength": 0.12
+  },
+  "environment": {
+    "terrain_enabled": true,
+    "base_temperature": 20.0,
+    "day_night_cycle_enabled": true,
+    "seasonal_cycle_enabled": true
+  },
+  "behavior": {
+    "brain_mode": "rule_based"
+  }
+}

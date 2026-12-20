@@ -1,0 +1,23 @@
+name: Feature request
+description: Propose a new simulation capability, analytical metric, or usability improvement.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Motivation
+      description: What scientific question, workflow, or usability issue does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed design
+      description: Describe the proposed behavior, configuration defaults (opt-in when altering dynamics), and invariants.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Compatibility and performance impact
+      description: Note any impact on save schema 4.6.0, energy conservation, determinism, or runtime overhead.

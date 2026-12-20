@@ -1,0 +1,38 @@
+# Preserve LF line endings for deterministic source fingerprinting and cross-platform builds
+* text=auto eol=lf
+
+*.py text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.cff text eol=lf
+*.sh text eol=lf
+*.svg text eol=lf
+
+# Windows PowerShell script
+*.ps1 text eol=crlf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.zlib binary
+
+# Preserve original bytes of archived research results
+/examples/matched_communication_pilot/matched_comm_runs.csv -text -eol
+/examples/matched_communication_pilot/matched_comm_study_result.json -text -eol
+/examples/ablation_pilot_results/ablation_pilot_raw.csv -text -eol
+/examples/ablation_pilot_results/ablation_pilot_study.json -text -eol
+/examples/ablation_pilot_results/ablation_pilot_summary.csv -text -eol

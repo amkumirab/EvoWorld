@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a reproducible defect in the simulation engine, persistence, API, or frontend.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Concise description of the defect and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Include scenario preset, seed, tick count, configuration overrides, or minimal save/API request.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, NumPy version, Node.js version, and browser (if UI-related).
+      placeholder: |
+        - OS:
+        - Python:
+        - NumPy:
+        - Node.js:
+        - Compute mode: reference / csr_only / v4_fast
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output or logs
+      render: text

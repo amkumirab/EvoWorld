@@ -1,0 +1,14 @@
+study_id,profile,group_id,short_label,category,n_scheduled,n_completed,n_interrupted,n_extinct,extinction_rate,final_population_mean,final_population_median,final_population_std,final_population_ci95,total_births_mean,historical_max_generation_mean,genetic_diversity_mean,behavioral_entropy_mean,early_composite_score_mean,late_composite_score_mean,composite_improvement_delta_mean,late_unseen_score_mean,unseen_improvement_delta_mean
+study_012bbf55b1,pilot,A_random_feedforward,A,core,8,8,0,0,0.0,19.0,19.5,5.4511,4.5579,40.25,3.25,0.2486,0.1267,0.4277,0.518,0.0903,0.7497,0.0513
+study_012bbf55b1,pilot,B_informed_feedforward,B,core,8,8,0,0,0.0,96.125,96.0,6.8959,5.766,158.25,4.5,0.2785,0.3082,0.7943,0.793,-0.0013,0.8716,0.0487
+study_012bbf55b1,pilot,C_informed_recurrent_no_mem,C,core,8,8,0,0,0.0,93.75,90.5,7.9237,6.6255,153.625,4.125,0.2738,0.3092,0.7979,0.8019,0.004,0.8411,-0.0139
+study_012bbf55b1,pilot,D_informed_recurrent_mem,D,core,8,8,0,0,0.0,94.875,93.5,5.4625,4.5675,156.875,4.75,0.28,0.306,0.8039,0.846,0.0422,0.8861,0.0296
+study_012bbf55b1,pilot,E_informed_recurrent_mem_conn,E,core,8,8,0,0,0.0,106.875,104.5,11.4323,9.5591,154.625,5.625,0.2719,0.3151,0.6646,0.7431,0.0785,0.7599,-0.0441
+study_012bbf55b1,pilot,F_informed_recurrent_mem_conn_ext,F,core,8,8,0,0,0.0,108.5,109.5,11.0841,9.268,160.75,5.375,0.2756,0.2899,0.6669,0.8021,0.1351,0.8462,0.0707
+study_012bbf55b1,pilot,CTRL_rule_based_reference,RB,control,8,8,0,0,0.0,104.625,102.5,10.8751,9.0933,141.25,5.25,0.2691,0.5616,0.8283,0.8533,0.025,0.8879,0.0008
+study_012bbf55b1,pilot,CTRL_neural_mutation_disabled,C-NoNM,control,8,8,0,0,0.0,104.0,108.0,14.1017,11.7912,150.375,5.375,0.2772,0.2869,0.6669,0.7712,0.1043,0.8309,0.0554
+study_012bbf55b1,pilot,CTRL_frozen_brain_and_body,C-Frz,control,8,8,0,0,0.0,108.75,107.5,17.0189,14.2304,146.625,5.375,0.251,0.2947,0.6669,0.8108,0.1439,0.803,0.0275
+study_012bbf55b1,pilot,CTRL_physical_mutation_disabled,C-NoPM,control,8,8,0,0,0.0,106.625,110.0,12.6031,10.5382,152.625,4.75,0.2484,0.2946,0.6669,0.7717,0.1047,0.8196,0.0441
+study_012bbf55b1,pilot,CTRL_connection_mutation_disabled,C-NoCM,control,8,8,0,0,0.0,104.875,108.5,12.9,10.7864,149.25,5.125,0.2685,0.2715,0.6646,0.7811,0.1165,0.8071,0.003
+study_012bbf55b1,pilot,FACT_random_recurrent_mem_ext,F-Rnd,factorial,8,8,0,0,0.0,24.125,23.5,9.6427,8.0628,45.5,3.375,0.2668,0.1656,0.4413,0.4905,0.0492,0.721,0.0349
+study_012bbf55b1,pilot,FACT_informed_feedforward_ext,B-Ext,factorial,8,8,0,0,0.0,97.875,98.5,3.6425,3.0457,155.5,4.5,0.279,0.3043,0.7839,0.7857,0.0018,0.8291,0.0142
