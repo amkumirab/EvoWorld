@@ -60,7 +60,7 @@ Detailed module boundaries and design decisions are documented in [docs/architec
 
 ### Requirements
 - **Python 3.12+**
-- **Node.js 22** (the CI runtime) or **Node.js 24** (verified on Windows), with `npm`
+- **Node.js 22.12 or later in the 22.x series** (the CI series) or **Node.js 24** (verified on Windows), with `npm`
 
 ### Windows (PowerShell)
 ```powershell

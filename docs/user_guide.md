@@ -8,7 +8,7 @@ EvoWorld is a local, deterministic 2D artificial-life and neuroevolution laborat
 
 ### Requirements
 - **Python 3.12+**
-- **Node.js 22** (the CI runtime) or **Node.js 24** (verified on Windows), with `npm`
+- **Node.js 22.12 or later in the 22.x series** (the CI series) or **Node.js 24** (verified on Windows), with `npm`
 - Runs locally on CPU with no external APIs, cloud services, or accounts.
 
 ### Windows (PowerShell)

@@ -6,7 +6,7 @@ Thank you for your interest in contributing to **EvoWorld: Echoes of Extinction*
 
 ### Prerequisites
 - Python 3.12+
-- Node.js 22 (the CI runtime) or Node.js 24 (verified on Windows), with `npm`
+- Node.js 22.12 or later in the 22.x series (the CI series) or Node.js 24 (verified on Windows), with `npm`
 
 ### Backend
 ```bash
