@@ -2,6 +2,11 @@
 
 All notable releases, scientific integrity fixes, and architectural milestones in **EvoWorld: Echoes of Extinction** are summarized here.
 
+## [Unreleased]
+
+### Fixed
+- Update the frontend test DOM to use the patched HTML parser. Node.js 22.12 is the minimum supported 22.x version for the frontend toolchain.
+
 ## [4.0.0] — EvoWorld: Echoes of Extinction (First Public Release)
 
 ### Highlights
