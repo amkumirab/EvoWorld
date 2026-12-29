@@ -36,3 +36,9 @@
 /examples/ablation_pilot_results/ablation_pilot_raw.csv -text -eol
 /examples/ablation_pilot_results/ablation_pilot_study.json -text -eol
 /examples/ablation_pilot_results/ablation_pilot_summary.csv -text -eol
+
+# Preserve historical save fixtures including original CRLF bytes
+/backend/tests/fixtures/v1_neural_save.json -text -eol
+/backend/tests/fixtures/v1_rule_save.json -text -eol
+/backend/tests/fixtures/v2_1_save.json -text -eol
+/backend/tests/fixtures/v3_0_recurrent_save.json -text -eol
