@@ -308,6 +308,8 @@ export interface MorphologyDetails {
 }
 
 export interface OrganismDetails {
+  source_tick?: number | null;
+  appearance?: { version: 1; cosmetic_seed: number };
   id: number;
   alive: boolean;
   x: number;

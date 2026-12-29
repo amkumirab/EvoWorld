@@ -560,11 +560,54 @@ def create_app() -> FastAPI:
 
     @app.get("/api/organisms/{org_id}")
     async def inspect_organism(org_id: int) -> dict[str, Any]:
-        with state.engine.lock:
-            payload = state.engine.world.inspect_organism(org_id)
+        with state.engine_lock, state.engine.lock:
+            eng = state.engine
+            payload = eng.world.inspect_organism(org_id)
             if payload is None:
                 raise HTTPException(status_code=404, detail=f"Organism {org_id} not found")
-            return payload
+            return {**payload, "world_id": eng.world_id, "branch_id": eng.replay.active_branch.branch_id}
+
+    @app.get("/api/specimens")
+    async def specimens(
+        deceased: bool = False,
+        prefix: str = Query(default="", pattern=r"^[0-9]{0,12}$"),
+        offset: int = Query(default=0, ge=0, le=60000),
+    ) -> dict[str, Any]:
+        """Search retained records without transferring complete genomes or neural arrays."""
+        with state.engine_lock, state.engine.lock:
+            eng = state.engine
+            w = eng.world
+            source = reversed(w.dead_records) if deceased else iter(w.organisms)
+            found = [o for o in source if str(o.id).startswith(prefix)]
+            return {
+                "world_id": eng.world_id, "tick": w.tick, "matches": len(found),
+                "retained": len(w.dead_records), "capacity": w.dead_records.maxlen,
+                "records": [
+                    {"id": o.id, "lineage": o.lineage_id, "age": o.age, "role": o.phenotype.role,
+                     "tick": w.tick if o.alive else o.death_tick, "cause": o.cause_of_death}
+                    for o in found[offset:offset + 16]
+                ],
+            }
+
+    @app.get("/api/specimens/{org_id}/stage")
+    async def specimen_stage(
+        org_id: int, world_id: str, tick: int = Query(ge=0)
+    ) -> dict[str, Any]:
+        """Read only one retained individual from a detached replay."""
+        with state.engine_lock, state.engine.lock:
+            eng = state.engine
+            if eng.world_id != world_id:
+                raise HTTPException(status_code=409, detail="This specimen belongs to a different world.")
+            try:
+                snap = eng.replay.snapshot_for_replay(tick)
+            except ReplayBoundaryError as exc:
+                raise HTTPException(status_code=400, detail=exc.detail["message"]) from exc
+        detached, _ = await asyncio.to_thread(EvolutionReplayManager.reconstruct, snap)
+        record = detached.world.inspect_organism(org_id)
+        if record is None or not record["alive"]:
+            raise HTTPException(status_code=404, detail="No living record for this individual at that tick.")
+        return {**record, "world_id": world_id, "branch_id": snap.branch_id,
+                "checkpoint_tick": snap.cp_tick}
 
     @app.get("/api/analytics/timeseries")
     async def get_timeseries() -> dict[str, Any]:

@@ -603,8 +603,8 @@ class EvolutionReplayManager:
             raise SaveValidationError(f"Invalid compact checkpoint payload: {exc}") from exc
 
     @staticmethod
-    def replay_snapshot_to_tick(snap: ReplaySnapshot) -> dict[str, Any]:
-        """Deterministically reconstruct historical tick from an immutable ReplaySnapshot."""
+    def reconstruct(snap: ReplaySnapshot) -> tuple[Any, int]:
+        """Restore an independent engine at the requested tick and count applied inputs."""
         from .serializer import import_simulation_state
 
         raw = EvolutionReplayManager._decode_checkpoint_blob(snap.compressed_state)
@@ -626,6 +626,12 @@ class EvolutionReplayManager:
             for ev in sorted(events_by_tick.get(step_t, []), key=lambda e: e.seq):
                 replay_eng.apply_external_action(ev.kind, ev.payload, record_journal=False)
 
+        return replay_eng, sum(len(v) for v in events_by_tick.values())
+
+    @staticmethod
+    def replay_snapshot_to_tick(snap: ReplaySnapshot) -> dict[str, Any]:
+        """Deterministically reconstruct historical tick from an immutable ReplaySnapshot."""
+        replay_eng, applied = EvolutionReplayManager.reconstruct(snap)
         frame = replay_eng.get_frame_payload(include_terrain=True)
         lineages = [lin.to_dict() for lin in replay_eng.world.lineages.values()]
         inspectors = {
@@ -637,7 +643,7 @@ class EvolutionReplayManager:
             "branch_id": snap.branch_id,
             "source_checkpoint_tick": snap.cp_tick,
             "target_tick": replay_eng.world.tick,
-            "journal_events_replayed": sum(len(v) for v in events_by_tick.values()),
+            "journal_events_replayed": applied,
             "execution_config": {
                 "compute_config": replay_eng.compute_config.to_dict(),
                 "execution_mode": replay_eng.compute_config.execution_mode_label(),
