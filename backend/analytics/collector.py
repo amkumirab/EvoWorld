@@ -98,8 +98,14 @@ class AnalyticsCollector:
             food_prefs = np.array([o.genome.food_preference for o in orgs], dtype=np.float64)
 
             genomes = [o.genome for o in orgs]
-            diversity = compute_genetic_diversity(genomes, self.world.streams.behavior)
-            neural_diversity = compute_neural_diversity(genomes, self.world.streams.behavior)
+            # A measurement at the same tick must have the same sample, even
+            # after a reload or an extra viewer. Never borrow a dynamics stream.
+            sample = None
+            if n > 300:
+                key = [self.world.config.seed, self.world.tick, 0x44495631]
+                sample = np.random.Generator(np.random.PCG64(key))
+            diversity = compute_genetic_diversity(genomes, sample)
+            neural_diversity = compute_neural_diversity(genomes, sample)
             avg_energy = float(np.mean(energies))
             avg_age = float(np.mean(ages))
             avg_gen = float(np.mean(gens))

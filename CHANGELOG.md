@@ -5,6 +5,7 @@ All notable releases, scientific integrity fixes, and architectural milestones i
 ## [Unreleased]
 
 ### Fixed
+- Isolate diversity sampling from behavior. Extra views and telemetry frequency no longer steer large populations. Runs exceeding 400 genomes or 300 neural genomes can diverge from older builds that shared the random stream. Retain the original executable for exact historical replication.
 - Update the frontend test DOM to use the patched HTML parser. Node.js 22.12 is the minimum supported 22.x version for the frontend toolchain.
 
 ## [4.0.0] — EvoWorld: Echoes of Extinction (First Public Release)
