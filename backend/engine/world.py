@@ -171,6 +171,8 @@ class World:
         self.config = config
         self.compute_config = compute_config or ComputeConfig.reference()
         self.custom_founders_mode = custom_founders_mode
+        # Cosmetic phase is viewer metadata, never a simulation RNG stream.
+        self.cosmetic_seed = (config.seed ^ 0x35D18F21) & 0x7FFFFFFF
         self.streams = RandomStreams.from_seed(config.seed)
         # Keep alias `rng` for compatibility with external inspection/tests
         self.rng = self.streams.behavior
@@ -1167,12 +1169,15 @@ class World:
             "offspring": offspring_meta,
             "retained_dead_records": len(self.dead_records),
         }
-        return org.to_inspector_dict(
+        details = org.to_inspector_dict(
             effective_illumination=self.env.effective_illumination,
             morphology_cfg=self.config.morphology,
             comm_cfg=self.config.communication,
             lineage_morphology=lin_hist,
         )
+        details["appearance"] = {"version": 1, "cosmetic_seed": self.cosmetic_seed}
+        details["source_tick"] = self.tick if org.alive else org.death_tick
+        return details
 
     def _archive_organism_record(
         self,

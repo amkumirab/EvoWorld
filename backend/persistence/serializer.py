@@ -66,10 +66,18 @@ class SaveValidationError(ValueError):
     """Raised when an imported simulation file is malformed, corrupt, or incompatible."""
 
 
+class AppearanceMetadata(BaseModel, extra="forbid", strict=True):
+    """Optional viewer extension. Excluded from the canonical scientific state."""
+
+    version: int = Field(ge=1, le=1)
+    cosmetic_seed: int = Field(ge=0, le=2_147_483_647)
+
+
 class SaveFileEnvelope(BaseModel):
     """Top-level schema validation for EvoWorld V1 and V2 save files."""
 
     schema_version: str
+    appearance: AppearanceMetadata | None = None
     tick: int = Field(ge=0)
     next_org_id: int = Field(ge=1)
     total_births: int = Field(ge=0)
@@ -1083,6 +1091,7 @@ def export_simulation_state(engine: SimulationEngine) -> dict[str, Any]:
         env = w.env
         return {
             "schema_version": SAVE_SCHEMA_VERSION,
+            "appearance": {"version": 1, "cosmetic_seed": w.cosmetic_seed},
             "tick": w.tick,
             "next_org_id": w.next_org_id,
             "total_births": w.total_births,
@@ -1385,6 +1394,8 @@ def import_simulation_state(
 
     engine = SimulationEngine(config, compute_config=resolved_compute_cfg)
     w = engine.world
+    if env_model.appearance is not None:
+        w.cosmetic_seed = env_model.appearance.cosmetic_seed
     # Never retain temporary founder archives fabricated during SimulationEngine(config) bootstrap
     w.generation_archive = []
     w._archived_by_gen = {}
