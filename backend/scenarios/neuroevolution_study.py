@@ -39,6 +39,7 @@ import uuid
 import zlib
 import numpy as np
 
+from ..persistence.paths import data_root
 from ..analytics.scientific import (
     compute_behavioral_diversity,
     compute_neural_complexity_summary,
@@ -76,7 +77,7 @@ _STUDY_ID_RE = re.compile(r"[^A-Za-z0-9_.-]+")
 
 
 def _default_ablation_root() -> Path:
-    root = Path(__file__).resolve().parents[1] / "data" / "ablation_studies"
+    root = data_root() / "ablation_studies"
     root.mkdir(parents=True, exist_ok=True)
     return root
 

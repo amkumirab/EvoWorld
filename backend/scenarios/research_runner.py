@@ -20,6 +20,7 @@ from typing import Any, Callable, Iterator
 import uuid
 import zlib
 
+from ..persistence.paths import data_root
 from ..engine.config import SimulationConfig
 from ..engine.kernel import ComputeConfig, enforce_single_thread_blas, get_runtime_blas_info, scoped_blas_threads
 from ..engine.simulation import SimulationEngine
@@ -653,7 +654,7 @@ class CampaignAlreadyCompletedError(ValueError):
 
 
 def _default_campaigns_root() -> Path:
-    root = Path(__file__).resolve().parents[1] / "data" / "research_campaigns"
+    root = data_root() / "research_campaigns"
     root.mkdir(parents=True, exist_ok=True)
     return root
 
